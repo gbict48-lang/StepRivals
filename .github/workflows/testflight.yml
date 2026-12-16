@@ -1,0 +1,112 @@
+name: Build & TestFlight
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["site/**", "docs/**", "appstore/**", "*.md"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Upload to TestFlight"
+        type: boolean
+        default: true
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+# Secrets (Settings → Secrets and variables → Actions):
+#   APPLE_TEAM_ID, APP_STORE_CONNECT_API_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_API_KEY (.p8 contents)
+env:
+  TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+  ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+  ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+  ASC_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
+  BUILD_OFFSET: ${{ vars.BUILD_NUMBER_OFFSET || '0' }}
+
+jobs:
+  validate:
+    name: Validate translations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/validate_l10n.py .
+
+  build:
+    name: Compile & check entitlements
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Archive (ad-hoc signed)
+        run: bash ci/archive.sh "$RUNNER_TEMP/StepRivals.xcarchive" 1 ""
+      - name: Check entitlements
+        run: bash ci/check_entitlements.sh "$RUNNER_TEMP/StepRivals.xcarchive/Products/Applications/StepRivals.app"
+
+  testflight:
+    name: Archive & upload to TestFlight
+    needs: [validate, build]
+    if: github.event_name == 'workflow_dispatch' && inputs.upload || github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Check secrets
+        id: secrets
+        run: |
+          missing=0
+          for v in TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY; do
+            if [ -z "${!v}" ]; then echo "::warning::Missing secret for $v: add the 4 secrets to upload to TestFlight"; missing=1; fi
+          done
+          echo "ok=$([ $missing = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Install App Store Connect API key
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          if printf '%s' "$ASC_PRIVATE_KEY" | grep -q "BEGIN PRIVATE KEY"; then
+            printf '%s\n' "$ASC_PRIVATE_KEY" > "$KEY_PATH"
+          else
+            printf '%s' "$ASC_PRIVATE_KEY" | base64 --decode > "$KEY_PATH"
+          fi
+          echo "KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
+          echo "BUILD_NUMBER=$(( ${{ github.run_number }} + BUILD_OFFSET ))" >> "$GITHUB_ENV"
+
+      - name: Generate Xcode project
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Archive (ad-hoc signed; the export signs for the App Store)
+        if: steps.secrets.outputs.ok == 'true'
+        run: bash ci/archive.sh "$RUNNER_TEMP/StepRivals.xcarchive" "$BUILD_NUMBER" "$TEAM_ID"
+
+      - name: Export & upload to App Store Connect
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          plutil -replace teamID -string "$TEAM_ID" ci/ExportOptions.plist
+          bash ci/xcb.sh -exportArchive \
+            -archivePath "$RUNNER_TEMP/StepRivals.xcarchive" \
+            -exportOptionsPlist ci/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          echo "✅ Build $BUILD_NUMBER uploaded. It appears in TestFlight after Apple's processing (~5–15 min)."
+
+      - name: Clean up key
+        if: always()
+        run: rm -f "$HOME/.appstoreconnect/private_keys/"*.p8

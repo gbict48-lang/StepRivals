@@ -1,0 +1,8 @@
+"widget.steps" = "шагов";
+"widget.ofGoal" = "от цели";
+"widget.done" = "Цель достигнута! 🎉";
+"widget.toGo" = "Осталось %@";
+"widget.ahead" = "Опережаешь %2$@ на %1$@";
+"widget.behind" = "Отстаёшь от %2$@ на %1$@";
+"widget.streak" = "🔥 Серия: %d дн.";
+"widget.description" = "Твои шаги, цель и соперник одним взглядом.";

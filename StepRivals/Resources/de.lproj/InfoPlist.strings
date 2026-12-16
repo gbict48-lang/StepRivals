@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "StepRivals";
+"NSHealthShareUsageDescription" = "StepRivals liest deine Schritte und Gehstrecke aus Apple Health, um deinen Fortschritt, Streaks und Reisen anzuzeigen.";
+"NSHealthUpdateUsageDescription" = "StepRivals schreibt keine Daten in Apple Health.";
+"NSMotionUsageDescription" = "StepRivals nutzt Bewegungsdaten, um deine Schritte live zu zählen, während die App geöffnet ist.";
+"NSGKFriendListUsageDescription" = "StepRivals zeigt deine Game Center-Freunde, damit du in den Schritt-Ranglisten gegen sie antreten kannst.";

@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "StepRivals";
+"NSHealthShareUsageDescription" = "StepRivalsは進捗、ストリーク、ジャーニーを表示するために、Apple Healthから歩数と歩行距離を読み取ります。";
+"NSHealthUpdateUsageDescription" = "StepRivalsはApple Healthにデータを書き込みません。";
+"NSMotionUsageDescription" = "StepRivalsはアプリを開いている間、歩数をリアルタイムでカウントするためにモーションデータを使用します。";
+"NSGKFriendListUsageDescription" = "StepRivalsはGame Centerの友だちを表示し、歩数ランキングで競争できるようにします。";

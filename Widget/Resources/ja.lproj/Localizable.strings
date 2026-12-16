@@ -1,0 +1,8 @@
+"widget.steps" = "歩";
+"widget.ofGoal" = "目標の";
+"widget.done" = "目標達成！🎉";
+"widget.toGo" = "あと%@";
+"widget.ahead" = "%2$@さんに%1$@リード";
+"widget.behind" = "%2$@さんまであと%1$@";
+"widget.streak" = "🔥 %d日連続";
+"widget.description" = "歩数、目標、ライバルをひと目で確認。";

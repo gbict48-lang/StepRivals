@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "StepRivals";
+"NSHealthShareUsageDescription" = "StepRivals leest je stappen en loopafstand uit Apple Health om je voortgang, streaks en tochten te tonen.";
+"NSHealthUpdateUsageDescription" = "StepRivals schrijft geen gegevens naar Apple Health.";
+"NSMotionUsageDescription" = "StepRivals gebruikt bewegingsgegevens om je stappen live te tellen terwijl de app open is.";
+"NSGKFriendListUsageDescription" = "StepRivals toont je Game Center-vrienden zodat je ze kunt uitdagen op de stappenranglijsten.";

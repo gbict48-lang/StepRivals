@@ -1,0 +1,8 @@
+"widget.steps" = "stappen";
+"widget.ofGoal" = "van doel";
+"widget.done" = "Doel gehaald! 🎉";
+"widget.toGo" = "Nog %@";
+"widget.ahead" = "%1$@ voor op %2$@";
+"widget.behind" = "%1$@ achter op %2$@";
+"widget.streak" = "🔥 %d dagen streak";
+"widget.description" = "Je stappen, doel en rivaal in één oogopslag.";

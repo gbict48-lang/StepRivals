@@ -1,0 +1,8 @@
+*.xcodeproj/
+build/
+DerivedData/
+.venv/
+shots/
+.DS_Store
+*.p8
+__pycache__/

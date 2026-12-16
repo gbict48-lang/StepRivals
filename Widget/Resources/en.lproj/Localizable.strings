@@ -1,0 +1,8 @@
+"widget.steps" = "steps";
+"widget.ofGoal" = "of goal";
+"widget.done" = "Goal reached! 🎉";
+"widget.toGo" = "%@ to go";
+"widget.ahead" = "%1$@ ahead of %2$@";
+"widget.behind" = "%1$@ behind %2$@";
+"widget.streak" = "🔥 %d-day streak";
+"widget.description" = "Your steps, goal and rival at a glance.";
