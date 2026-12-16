@@ -52,12 +52,15 @@ jobs:
             --cellularMode active --cellularBars 4 --wifiBars 3
           xcrun simctl install "$UDID" "$APP"
           xcrun simctl privacy "$UDID" grant all "$BID" || true
+          # Warm-up launch: the first start on a fresh simulator is slow.
+          xcrun simctl launch "$UDID" "$BID" -uiShot 1 -AppleLanguages "(en)" -AppleLocale "en"
+          sleep 40
           for LANG in en nl; do
             mkdir -p shots/raw/$LANG
             for N in 1 2 3 4 5 6; do
               xcrun simctl terminate "$UDID" "$BID" 2>/dev/null || true
               xcrun simctl launch "$UDID" "$BID" -uiShot $N -AppleLanguages "($LANG)" -AppleLocale "$LANG"
-              sleep 6
+              sleep 14
               xcrun simctl io "$UDID" screenshot "shots/raw/$LANG/$N.png"
             done
           done
@@ -66,7 +69,7 @@ jobs:
           for PLAN in yearly weekly lifetime; do
             xcrun simctl terminate "$UDID" "$BID" 2>/dev/null || true
             xcrun simctl launch "$UDID" "$BID" -uiShot 6 -uiPlan $PLAN -AppleLanguages "(en)" -AppleLocale "en_US"
-            sleep 12
+            sleep 16
             xcrun simctl io "$UDID" screenshot "shots/review/paywall-$PLAN.png"
           done
           ls -R shots

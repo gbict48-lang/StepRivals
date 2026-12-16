@@ -171,6 +171,19 @@ struct PaywallView: View {
 
     @ViewBuilder
     private var plans: some View {
+#if DEBUG
+        if store.products.isEmpty, ScreenshotMode.shot != nil {
+            DemoPlans(selected: ScreenshotMode.plan ?? "yearly")
+        } else {
+            realPlans
+        }
+#else
+        realPlans
+#endif
+    }
+
+    @ViewBuilder
+    private var realPlans: some View {
         if store.products.isEmpty {
             VStack(spacing: 10) {
                 if store.isLoading {
@@ -323,12 +336,26 @@ struct PaywallView: View {
     }
 
     private var ctaTitle: String {
+#if DEBUG
+        if store.products.isEmpty, ScreenshotMode.shot != nil {
+            return ScreenshotMode.plan == "lifetime" ? L("paywall.cta.lifetime") : LF("paywall.cta.trial", 3)
+        }
+#endif
         guard let p = selectedProduct else { return store.isLoading ? L("paywall.loading") : L("paywall.retry") }
         if let days = store.trialDays(of: p) { return LF("paywall.cta.trial", days) }
         return p.subscription == nil ? L("paywall.cta.lifetime") : L("paywall.continue")
     }
 
     private var ctaSubtitle: String {
+#if DEBUG
+        if store.products.isEmpty, ScreenshotMode.shot != nil {
+            switch ScreenshotMode.plan {
+            case "lifetime": return L("paywall.oneTime")
+            case "weekly": return LF("paywall.terms.trial", 3, "€2.99 " + L("paywall.perWeek"))
+            default: return LF("paywall.terms.trial", 3, "€24.99 " + L("paywall.perYear"))
+            }
+        }
+#endif
         guard let p = selectedProduct else { return "" }
         if p.subscription == nil { return L("paywall.oneTime") }
         let price = "\(p.displayPrice) \(store.periodText(of: p))"
@@ -336,3 +363,49 @@ struct PaywallView: View {
         return LF("paywall.terms", price)
     }
 }
+
+#if DEBUG
+/// Screenshot mode only: the simulator can't load App Store products, so show the real
+/// App Store Connect prices statically.
+private struct DemoPlans: View {
+    let selected: String
+
+    var body: some View {
+        VStack(spacing: 12) {
+            row("yearly", L("paywall.plan.yearly"), "€24.99", L("paywall.perYear"),
+                detail: LF("paywall.perWeekOnly", "€0.48"), badge: LF("paywall.save", 84), trial: true)
+            row("weekly", L("paywall.plan.weekly"), "€2.99", L("paywall.perWeek"), detail: nil, badge: nil, trial: true)
+            row("lifetime", L("paywall.plan.lifetime"), "€39.99", L("paywall.once"),
+                detail: L("paywall.lifetimeDetail"), badge: nil, trial: false)
+        }
+        .padding(.top, 6)
+    }
+
+    private func row(_ id: String, _ title: String, _ price: String, _ period: String,
+                     detail: String?, badge: String?, trial: Bool) -> some View {
+        let on = selected == id
+        return HStack(spacing: 12) {
+            Image(systemName: on ? "checkmark.circle.fill" : "circle")
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(on ? Volt.volt : Volt.border)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(VoltFont.display(15)).foregroundStyle(Volt.text)
+                if trial { Pill(text: LF("paywall.trialBadge", 3), color: Volt.volt.opacity(0.18), textColor: Volt.volt) }
+                if let detail { Text(detail).font(VoltFont.medium(13)).foregroundStyle(Volt.muted) }
+            }
+            Spacer(minLength: 4)
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(price).font(VoltFont.display(16)).foregroundStyle(Volt.text)
+                Text(period).font(VoltFont.medium(12)).foregroundStyle(Volt.muted)
+            }
+        }
+        .padding(16)
+        .background(Volt.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
+            .stroke(on ? Volt.volt : Volt.border, lineWidth: on ? 2.5 : 1.5))
+        .overlay(alignment: .topTrailing) {
+            if let badge { Pill(text: badge, color: Volt.gold, textColor: Volt.ink).offset(x: -14, y: -12) }
+        }
+    }
+}
+#endif
