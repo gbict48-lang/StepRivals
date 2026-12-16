@@ -17,7 +17,7 @@ Everything to fill in, in order. IDs must match the code exactly.
 
 ### App Information
 - Subtitle (EN): `Race friends, walk more` · (NL): `Stappen tegen je vrienden`
-- Category: **Health & Fitness** · secondary: **Games → Casual**? No: secondary **Lifestyle**.
+- Category: **Health & Fitness** · secondary: **Lifestyle**.
 - Content rights: does not contain third-party content.
 - Age rating: answer **None/No** everywhere → **4+**.
 - Privacy policy URL: https://gbict48-lang.github.io/StepRivals/privacy.html
