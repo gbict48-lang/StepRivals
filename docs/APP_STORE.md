@@ -64,7 +64,7 @@ On the app's **Services → Game Center** (or Features → Game Center) page: en
 | steprivals.ach.streak_3 | 10 | Warming up | A 3-day streak. | Opwarmen | Een streak van 3 dagen. |
 | steprivals.ach.streak_7 | 25 | Full week | A 7-day streak. | Volle week | Een streak van 7 dagen. |
 | steprivals.ach.streak_30 | 75 | Habit made | A 30-day streak. | Gewoonte | Een streak van 30 dagen. |
-| steprivals.ach.streak_100 | 150 | Centurion | A 100-day streak. | Centurion | Een streak van 100 dagen. |
+| steprivals.ach.streak_100 | 100 | Centurion | A 100-day streak. | Centurion | Een streak van 100 dagen. |
 | steprivals.ach.total_100k | 25 | 100K steps | Walk 100,000 steps in total. | 100K stappen | Loop in totaal 100.000 stappen. |
 | steprivals.ach.total_1m | 100 | Millionaire | Walk 1,000,000 steps in total. | Miljonair | Loop in totaal 1.000.000 stappen. |
 | steprivals.ach.early_bird | 25 | Early bird | Walk 5,000 steps before 9:00. | Vroege vogel | Loop 5.000 stappen voor 9:00. |
@@ -74,7 +74,7 @@ On the app's **Services → Game Center** (or Features → Game Center) page: en
 | steprivals.ach.rival_win | 50 | Rival slayer | Be #1 among your friends after 20:00 with your goal reached. | Rivalenverslinder | Sta na 20:00 op #1 bij je vrienden met je doel gehaald. |
 | steprivals.ach.chest_gold | 40 | Jackpot | Find gold in the mystery chest. | Jackpot | Vind goud in de mystery chest. |
 
-Total: 785 points (max 1000).
+Total: 735 points (Apple: max 100 per achievement) (max 1000).
 
 ## 6. Version 1.0 page
 **Promotional text (EN):** `Turn every walk into a game: beat your friends, keep your streak alive and walk Everest, the Camino and Route 66 with your real steps.`
