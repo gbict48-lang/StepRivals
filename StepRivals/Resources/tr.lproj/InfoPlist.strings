@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "StepRivals";
+"NSHealthShareUsageDescription" = "StepRivals, ilerlemeni, serilerini ve yolculuklarını göstermek için Apple Health'ten adımlarını ve yürüme mesafeni okur.";
+"NSHealthUpdateUsageDescription" = "StepRivals, Apple Health'e veri yazmaz.";
+"NSMotionUsageDescription" = "StepRivals, uygulama açıkken adımlarını canlı saymak için hareket verilerini kullanır.";
+"NSGKFriendListUsageDescription" = "StepRivals, adım sıralamalarında yarışabilmen için Game Center arkadaşlarını gösterir.";

@@ -1,0 +1,8 @@
+"widget.steps" = "pas";
+"widget.ofGoal" = "de l’objectif";
+"widget.done" = "Objectif atteint ! 🎉";
+"widget.toGo" = "Encore %@";
+"widget.ahead" = "%1$@ devant %2$@";
+"widget.behind" = "%1$@ derrière %2$@";
+"widget.streak" = "🔥 Série de %d jours";
+"widget.description" = "Tes pas, ton objectif et ton rival en un coup d’œil.";

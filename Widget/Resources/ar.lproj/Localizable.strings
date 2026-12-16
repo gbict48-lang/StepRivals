@@ -1,0 +1,8 @@
+"widget.steps" = "خطوة";
+"widget.ofGoal" = "من الهدف";
+"widget.done" = "تحقّق الهدف! 🎉";
+"widget.toGo" = "تبقّى %@";
+"widget.ahead" = "متقدّم على %2$@ بـ %1$@";
+"widget.behind" = "متأخر عن %2$@ بـ %1$@";
+"widget.streak" = "🔥 سلسلة %d يوم";
+"widget.description" = "خطواتك وهدفك ومنافسك في لمحة.";

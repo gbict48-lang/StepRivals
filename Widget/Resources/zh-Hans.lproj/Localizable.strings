@@ -1,0 +1,8 @@
+"widget.steps" = "步";
+"widget.ofGoal" = "目标完成";
+"widget.done" = "目标达成！🎉";
+"widget.toGo" = "还差 %@";
+"widget.ahead" = "领先 %2$@ %1$@";
+"widget.behind" = "落后 %2$@ %1$@";
+"widget.streak" = "🔥 连续 %d 天";
+"widget.description" = "步数、目标和对手，一目了然。";

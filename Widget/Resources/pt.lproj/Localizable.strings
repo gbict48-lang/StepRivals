@@ -1,0 +1,8 @@
+"widget.steps" = "passos";
+"widget.ofGoal" = "da meta";
+"widget.done" = "Meta batida! 🎉";
+"widget.toGo" = "Faltam %@";
+"widget.ahead" = "%1$@ à frente de %2$@";
+"widget.behind" = "%1$@ atrás de %2$@";
+"widget.streak" = "🔥 Sequência de %d dias";
+"widget.description" = "Seus passos, meta e rival num relance.";

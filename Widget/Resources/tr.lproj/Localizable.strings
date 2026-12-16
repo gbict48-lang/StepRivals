@@ -1,0 +1,8 @@
+"widget.steps" = "adım";
+"widget.ofGoal" = "hedefin";
+"widget.done" = "Hedef tamam! 🎉";
+"widget.toGo" = "%@ kaldı";
+"widget.ahead" = "%2$@ rakibinden %1$@ öndesin";
+"widget.behind" = "%2$@ rakibinden %1$@ geridesin";
+"widget.streak" = "🔥 %d günlük seri";
+"widget.description" = "Adımların, hedefin ve rakibin bir bakışta.";
